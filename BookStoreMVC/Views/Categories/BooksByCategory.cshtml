@@ -1,0 +1,27 @@
+﻿@model List<BookStoreMVC.ViewModels.BookViewModel>
+
+<h2>Seçilen Kategorideki Kitaplar</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Başlık</th>
+            <th>Yazar</th>
+            <th>Fiyat</th>
+            <th>Kategori</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Price ₺</td>
+                <td>@book.CategoryName</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" href="/Categories">← Tüm Kategorilere Dön</a>

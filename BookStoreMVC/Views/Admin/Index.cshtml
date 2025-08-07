@@ -1,0 +1,46 @@
+﻿@model List<BookStoreMVC.ViewModels.BookViewModel>
+
+<h2>Admin Panel - Kitaplar</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Görsel</th>
+            <th>Başlık</th>
+            <th>Yazar</th>
+            <th>Fiyat</th>
+            <th>Kategori</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(book.ImageUrl))
+                    {
+                        <img src="@book.ImageUrl" alt="Kitap Görseli" width="60" height="90" />
+                    }
+                    else
+                    {
+                        <span>Yok</span>
+                    }
+                </td>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Price ₺</td>
+                <td>@book.CategoryName</td>
+                <td>
+                    <a asp-controller="Admin" asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                    <a asp-controller="Admin" asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

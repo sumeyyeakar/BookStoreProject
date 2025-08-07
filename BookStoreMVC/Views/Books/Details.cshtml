@@ -1,0 +1,21 @@
+﻿@model BookStoreMVC.ViewModels.BookViewModel
+
+<h2>Kitap Detayı</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card" style="width: 18rem;">
+    <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" />
+    <div class="card-body">
+        <h5 class="card-title">@ViewData["BookTitle"]</h5>
+        <p class="card-text"><strong>Yazar:</strong> @Model.Author</p>
+        <p class="card-text"><strong>Fiyat:</strong> @Model.Price ₺</p>
+        <p class="card-text"><strong>Kategori:</strong> @ViewBag.CategoryName</p>
+        <p class="card-text text-muted">@TempData["FromDetailsPage"]</p>
+    </div>
+</div>
+
+<a asp-action="Index" asp-controller="Books" class="btn btn-secondary mt-3">Geri Dön</a>

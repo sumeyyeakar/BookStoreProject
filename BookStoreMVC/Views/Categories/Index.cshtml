@@ -1,0 +1,27 @@
+﻿@model List<BookStoreMVC.ViewModels.CategoryViewModel>
+
+<h2>Kategoriler</h2>
+
+<p>Kategori Sayısı: @ViewBag.KategoriSayisi</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>İsim</th>
+            <th>Kitapları Göster</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Id</td>
+                <td>@category.Name</td>
+                <td>
+                    <a class="btn btn-primary" href="/Categories/BooksByCategory/@category.Id">Kitaplara Git</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

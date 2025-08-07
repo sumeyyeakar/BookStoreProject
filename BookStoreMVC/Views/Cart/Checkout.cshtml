@@ -1,0 +1,41 @@
+﻿@model List<BookStoreMVC.ViewModels.BookViewModel>
+
+@{
+    ViewData["Title"] = "Sipariş Onayı";
+    Layout = "_Layout";
+}
+
+<h2>Siparişinizi Onaylayın</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">Sepetiniz boş.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Kitap</th>
+                <th>Yazar</th>
+                <th>Fiyat</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author</td>
+                    <td>@book.Price ₺</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Toplam Tutar: @ViewBag.TotalPrice ₺</h4>
+
+    <form asp-action="CheckoutConfirm" method="post">
+        <button type="submit" class="btn btn-success">Siparişi Tamamla</button>
+    </form>
+}

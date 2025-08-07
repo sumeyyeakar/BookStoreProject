@@ -1,0 +1,63 @@
+﻿@model List<BookStoreMVC.ViewModels.BookViewModel>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@* Sadece adminler kitap ekleyebilir *@
+@if (User.IsInRole("Admin"))
+{
+    <a asp-controller="Books" asp-action="Create" class="btn btn-success mb-3">Yeni Kitap Ekle</a>
+}
+
+<p>Toplam kitap: @Model?.Count</p>
+<h2>Kitap Listesi</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Başlık</th>
+            <th>Yazar</th>
+            <th>Fiyat</th>
+            <th>Kategori</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.Price.ToString("C2", new System.Globalization.CultureInfo("tr-TR"))</td>
+                <td>@book.CategoryName</td>
+                <td>
+                    <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id" class="btn btn-info btn-sm">Detay</a>
+
+                    @* Adminlere özel butonlar *@
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                        <a asp-controller="Books" asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Sil</a>
+                    }
+
+                    @* Tüm kullanıcılar için Favori ve Sepet *@
+                    <form asp-action="AddToFavorites" asp-controller="Books" method="post" style="display:inline;">
+                        <input type="hidden" name="bookId" value="@book.Id" />
+                        <button type="submit" class="btn btn-warning btn-sm">Favorilere Ekle</button>
+                    </form>
+
+                    <form asp-action="AddToCart" asp-controller="Cart" method="post" style="display:inline;">
+                        <input type="hidden" name="bookId" value="@book.Id" />
+                        <button type="submit" class="btn btn-primary btn-sm">Sepete Ekle</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
